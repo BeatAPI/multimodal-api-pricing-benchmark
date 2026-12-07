@@ -1,0 +1,276 @@
+{
+  "checked": "2026-12-07",
+  "snapshot_sha256": "ee3f1dced97d8885b70d1d28c5ea8fd567d34d660c3ad4f2c1ce4ab0e03e5e5b",
+  "specs": [
+    {
+      "model": "Nano Banana Pro",
+      "id": "nano-banana-pro-1k",
+      "spec": "1 image \u00b7 1K",
+      "usd": 0.039
+    },
+    {
+      "model": "Nano Banana Pro",
+      "id": "nano-banana-pro-2k",
+      "spec": "1 image \u00b7 2K",
+      "usd": 0.039
+    },
+    {
+      "model": "Nano Banana Pro",
+      "id": "nano-banana-pro-4k",
+      "spec": "1 image \u00b7 4K",
+      "usd": 0.044
+    },
+    {
+      "model": "Seedream 5.5",
+      "id": "seedream-5.5-1k",
+      "spec": "1 image \u00b7 1K",
+      "usd": 0.0149
+    },
+    {
+      "model": "Seedream 5.5",
+      "id": "seedream-5.5-1.5k",
+      "spec": "1 image \u00b7 1.5K",
+      "usd": 0.0149
+    },
+    {
+      "model": "Seedream 5.5",
+      "id": "seedream-5.5-2k",
+      "spec": "1 image \u00b7 2K",
+      "usd": 0.0264
+    },
+    {
+      "model": "MiniMax H3",
+      "id": "minimax-h3-480p",
+      "spec": "8 sec \u00b7 480P",
+      "usd": 0.16
+    },
+    {
+      "model": "MiniMax H3",
+      "id": "minimax-h3-480p-video-input",
+      "spec": "8 sec \u00b7 480P \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 0.32
+    },
+    {
+      "model": "MiniMax H3",
+      "id": "minimax-h3-768p",
+      "spec": "8 sec \u00b7 768P",
+      "usd": 0.24
+    },
+    {
+      "model": "MiniMax H3",
+      "id": "minimax-h3-768p-video-input",
+      "spec": "8 sec \u00b7 768P \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 0.48
+    },
+    {
+      "model": "MiniMax H3",
+      "id": "minimax-h3-1080p",
+      "spec": "8 sec \u00b7 1080P",
+      "usd": 0.376
+    },
+    {
+      "model": "MiniMax H3",
+      "id": "minimax-h3-1080p-video-input",
+      "spec": "8 sec \u00b7 1080P \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 0.752
+    },
+    {
+      "model": "MiniMax H3",
+      "id": "minimax-h3-2k",
+      "spec": "8 sec \u00b7 2K",
+      "usd": 0.4
+    },
+    {
+      "model": "MiniMax H3",
+      "id": "minimax-h3-2k-video-input",
+      "spec": "8 sec \u00b7 2K \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 0.8
+    },
+    {
+      "model": "Seedance 2.0",
+      "id": "seedance-2-480p",
+      "spec": "8 sec \u00b7 480p",
+      "usd": 0.508965
+    },
+    {
+      "model": "Seedance 2.0",
+      "id": "seedance-2-480p-v2v",
+      "spec": "8 sec \u00b7 480p_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 0.618004
+    },
+    {
+      "model": "Seedance 2.0",
+      "id": "seedance-2-720p",
+      "spec": "8 sec \u00b7 720p",
+      "usd": 1.027311
+    },
+    {
+      "model": "Seedance 2.0",
+      "id": "seedance-2-720p-v2v",
+      "spec": "8 sec \u00b7 720p_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 1.2474
+    },
+    {
+      "model": "Seedance 2.0",
+      "id": "seedance-2-1080p",
+      "spec": "8 sec \u00b7 1080p",
+      "usd": 2.562695
+    },
+    {
+      "model": "Seedance 2.0",
+      "id": "seedance-2-1080p-v2v",
+      "spec": "8 sec \u00b7 1080p_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 3.107363
+    },
+    {
+      "model": "Seedance 2.0",
+      "id": "seedance-2-4k",
+      "spec": "8 sec \u00b7 4K",
+      "usd": 5.225889
+    },
+    {
+      "model": "Seedance 2.0",
+      "id": "seedance-2-4k-v2v",
+      "spec": "8 sec \u00b7 4K_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 6.4152
+    },
+    {
+      "model": "Seedance 2.0 Fast",
+      "id": "seedance-2-fast-480p",
+      "spec": "8 sec \u00b7 480p",
+      "usd": 0.409385
+    },
+    {
+      "model": "Seedance 2.0 Fast",
+      "id": "seedance-2-fast-480p-v2v",
+      "spec": "8 sec \u00b7 480p_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 0.485575
+    },
+    {
+      "model": "Seedance 2.0 Fast",
+      "id": "seedance-2-fast-720p",
+      "spec": "8 sec \u00b7 720p",
+      "usd": 0.826316
+    },
+    {
+      "model": "Seedance 2.0 Fast",
+      "id": "seedance-2-fast-720p-v2v",
+      "spec": "8 sec \u00b7 720p_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 0.9801
+    },
+    {
+      "model": "Seedance 2.0 Mini",
+      "id": "seedance-2-mini-480p",
+      "spec": "8 sec \u00b7 480p",
+      "usd": 0.135995
+    },
+    {
+      "model": "Seedance 2.0 Mini",
+      "id": "seedance-2-mini-480p-v2v",
+      "spec": "8 sec \u00b7 480p_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 0.171991
+    },
+    {
+      "model": "Seedance 2.0 Mini",
+      "id": "seedance-2-mini-720p",
+      "spec": "8 sec \u00b7 720p",
+      "usd": 0.28799
+    },
+    {
+      "model": "Seedance 2.0 Mini",
+      "id": "seedance-2-mini-720p-v2v",
+      "spec": "8 sec \u00b7 720p_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 0.360013
+    },
+    {
+      "model": "Veo 3.1 Fast",
+      "id": "veo-3.1-fast-720p",
+      "spec": "8 sec \u00b7 Fast \u00b7 720p \u00b7 audio",
+      "usd": 0.3
+    },
+    {
+      "model": "Veo 3.1 Fast",
+      "id": "veo-3.1-fast-1080p",
+      "spec": "8 sec \u00b7 Fast \u00b7 1080p \u00b7 audio",
+      "usd": 0.4
+    },
+    {
+      "model": "Veo 3.1 Fast",
+      "id": "veo-3.1-fast-4k",
+      "spec": "8 sec \u00b7 Fast \u00b7 4k \u00b7 audio",
+      "usd": 0.9
+    },
+    {
+      "model": "Seedance 2.5",
+      "id": "seedance-2.5-480p",
+      "spec": "8 sec \u00b7 480p",
+      "usd": 0.774512
+    },
+    {
+      "model": "Seedance 2.5",
+      "id": "seedance-2.5-480p-v2v",
+      "spec": "8 sec \u00b7 480p_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 0.927006
+    },
+    {
+      "model": "Seedance 2.5",
+      "id": "seedance-2.5-720p",
+      "spec": "8 sec \u00b7 720p",
+      "usd": 1.5633
+    },
+    {
+      "model": "Seedance 2.5",
+      "id": "seedance-2.5-720p-v2v",
+      "spec": "8 sec \u00b7 720p_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 1.8711
+    },
+    {
+      "model": "Seedance 2.5",
+      "id": "seedance-2.5-1080p",
+      "spec": "8 sec \u00b7 1080p",
+      "usd": 3.869168
+    },
+    {
+      "model": "Seedance 2.5",
+      "id": "seedance-2.5-1080p-v2v",
+      "spec": "8 sec \u00b7 1080p_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 4.610925
+    },
+    {
+      "model": "Seedance 2.5",
+      "id": "seedance-2.5-4k",
+      "spec": "8 sec \u00b7 4K",
+      "usd": 6.612759
+    },
+    {
+      "model": "Seedance 2.5",
+      "id": "seedance-2.5-4k-v2v",
+      "spec": "8 sec \u00b7 4K_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 8.139285
+    },
+    {
+      "model": "Seedance 2.5 Flash",
+      "id": "seedance-2.5-flash-480p",
+      "spec": "8 sec \u00b7 480p",
+      "usd": 0.4777
+    },
+    {
+      "model": "Seedance 2.5 Flash",
+      "id": "seedance-2.5-flash-480p-v2v",
+      "spec": "8 sec \u00b7 480p_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 0.580041
+    },
+    {
+      "model": "Seedance 2.5 Flash",
+      "id": "seedance-2.5-flash-720p",
+      "spec": "8 sec \u00b7 720p",
+      "usd": 1.027311
+    },
+    {
+      "model": "Seedance 2.5 Flash",
+      "id": "seedance-2.5-flash-720p-v2v",
+      "spec": "8 sec \u00b7 720p_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 1.2474
+    }
+  ]
+}

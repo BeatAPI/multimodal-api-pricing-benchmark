@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the technical report when using this dataset or implementation."
+type: dataset
+title: "Effective Cost and Reliability Audit of Multimodal Video and Image Generation APIs (2026): Cross-Platform Unit Pricing, Normalization, and Retry Overhead"
+authors:
+  - family-names: Kang
+    given-names: Eric
+    affiliation: BeatAPI
+    email: support@beatapi.io
+version: 1.0.0
+date-released: 2026-12-07
+license:
+  - CC-BY-4.0
+  - MIT
+preferred-citation:
+  type: report
+  title: "Effective Cost and Reliability Audit of Multimodal Video and Image Generation APIs (2026): Cross-Platform Unit Pricing, Normalization, and Retry Overhead"
+  authors:
+    - family-names: Kang
+      given-names: Eric
+      affiliation: BeatAPI
+  institution:
+    name: BeatAPI
+  year: 2026
+  month: 12
