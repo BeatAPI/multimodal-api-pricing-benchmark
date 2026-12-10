@@ -271,6 +271,23 @@
       "id": "seedance-2.5-flash-720p-v2v",
       "spec": "8 sec \u00b7 720p_v2v \u00b7 with video input \u00b7 8 sec reference",
       "usd": 1.2474
+    },
+    {
+      "id": "nano-banana-3-beta-1k",
+      "usd": 0.025
+    },
+    {
+      "id": "nano-banana-3-beta-2k",
+      "usd": 0.025
+    },
+    {
+      "id": "nano-banana-3-beta-4k",
+      "usd": 0.035
+    },
+    {
+      "id": "nano-banana-3-beta-8k",
+      "usd": 0.05
     }
-  ]
+  ],
+  "checkedAt": "2026-12-10"
 }
