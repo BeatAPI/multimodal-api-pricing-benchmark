@@ -1,6 +1,6 @@
 {
-  "checked": "2026-12-07",
-  "snapshot_sha256": "ee3f1dced97d8885b70d1d28c5ea8fd567d34d660c3ad4f2c1ce4ab0e03e5e5b",
+  "checked": "2026-12-20",
+  "snapshot_sha256": "abb17c7b102bdd16d28fa34348d4f2a7d8359bc1d752e967bb04554581a039bb",
   "specs": [
     {
       "model": "Nano Banana Pro",
@@ -287,7 +287,146 @@
     {
       "id": "nano-banana-3-beta-8k",
       "usd": 0.05
+    },
+    {
+      "model": "Muse Video 2",
+      "id": "muse-video-2-720p",
+      "spec": "8 sec \u00b7 720p",
+      "usd": 0.08
+    },
+    {
+      "model": "Muse Image 2",
+      "id": "muse-image-2-image",
+      "spec": "1 image \u00b7 image",
+      "usd": 0.008
+    },
+    {
+      "model": "Seedance 2.6",
+      "id": "seedance-2.6-720p",
+      "spec": "8 sec \u00b7 720p",
+      "usd": 1.570248
+    },
+    {
+      "model": "Seedance 2.6",
+      "id": "seedance-2.6-720p-v2v",
+      "spec": "8 sec \u00b7 720p_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 1.88496
+    },
+    {
+      "model": "Seedance 2.6",
+      "id": "seedance-2.6-1080p",
+      "spec": "8 sec \u00b7 1080p",
+      "usd": 3.876984
+    },
+    {
+      "model": "Seedance 2.6",
+      "id": "seedance-2.6-1080p-v2v",
+      "spec": "8 sec \u00b7 1080p_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 4.61538
+    },
+    {
+      "model": "Seedance 2.6",
+      "id": "seedance-2.6-4k",
+      "spec": "8 sec \u00b7 4K",
+      "usd": 6.2532
+    },
+    {
+      "model": "Seedance 2.6",
+      "id": "seedance-2.6-4k-v2v",
+      "spec": "8 sec \u00b7 4K_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 7.73388
+    },
+    {
+      "model": "Seedance 2.6 Flash",
+      "id": "seedance-2.6-flash-720p",
+      "spec": "8 sec \u00b7 720p",
+      "usd": 1.028304
+    },
+    {
+      "model": "Seedance 2.6 Flash",
+      "id": "seedance-2.6-flash-720p-v2v",
+      "spec": "8 sec \u00b7 720p_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 1.2474
+    },
+    {
+      "model": "Seedance 2.6 Flash",
+      "id": "seedance-2.6-flash-1080p",
+      "spec": "8 sec \u00b7 1080p",
+      "usd": 2.563812
+    },
+    {
+      "model": "Seedance 2.6 Flash",
+      "id": "seedance-2.6-flash-1080p-v2v",
+      "spec": "8 sec \u00b7 1080p_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 3.1185
+    },
+    {
+      "model": "PixVerse V7",
+      "id": "pixverse-v7-480p",
+      "spec": "8 sec \u00b7 480p",
+      "usd": 0.269952
+    },
+    {
+      "model": "PixVerse V7",
+      "id": "pixverse-v7-480p-ref",
+      "spec": "8 sec \u00b7 480p_ref \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 0.539904
+    },
+    {
+      "model": "PixVerse V7",
+      "id": "pixverse-v7-720p",
+      "spec": "8 sec \u00b7 720p",
+      "usd": 0.539904
+    },
+    {
+      "model": "PixVerse V7",
+      "id": "pixverse-v7-720p-ref",
+      "spec": "8 sec \u00b7 720p_ref \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 1.079808
+    },
+    {
+      "model": "PixVerse V7",
+      "id": "pixverse-v7-1080p",
+      "spec": "8 sec \u00b7 1080p",
+      "usd": 1.079808
+    },
+    {
+      "model": "PixVerse V7",
+      "id": "pixverse-v7-1080p-ref",
+      "spec": "8 sec \u00b7 1080p_ref \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 2.159616
+    },
+    {
+      "model": "PixVerse V7",
+      "id": "pixverse-v7-2k",
+      "spec": "8 sec \u00b7 2K",
+      "usd": 2.02464
+    },
+    {
+      "model": "PixVerse V7",
+      "id": "pixverse-v7-2k-ref",
+      "spec": "8 sec \u00b7 2K_ref \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 4.04928
+    },
+    {
+      "model": "Midjourney V9",
+      "id": "mj-v9-standard",
+      "spec": "1 image \u00b7 standard",
+      "usd": 0.085
+    },
+    {
+      "model": "Midjourney V9",
+      "id": "mj-v9-hd",
+      "spec": "1 image \u00b7 hd",
+      "usd": 0.085
+    },
+    {
+      "model": "Midjourney V9",
+      "id": "mj-v9-4k",
+      "spec": "1 image \u00b7 4k",
+      "usd": 0.1
     }
   ],
-  "checkedAt": "2026-12-10"
+  "checkedAt": "2026-12-20",
+  "checked_dec07_sha256": "ee3f1dced97d8885b70d1d28c5ea8fd567d34d660c3ad4f2c1ce4ab0e03e5e5b"
 }

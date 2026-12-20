@@ -1,27 +1,32 @@
 cff-version: 1.2.0
 message: "Please cite the technical report when using this dataset or implementation."
 type: dataset
-title: "Effective Cost and Reliability Audit of Multimodal Video and Image Generation APIs (2026): Cross-Platform Unit Pricing, Normalization, and Retry Overhead"
+title: "Price Dispersion and Retry-Adjusted Unit Economics of Multimodal Generative Media APIs (2026): Cross-Platform Normalization and Sensitivity Modeling"
 authors:
   - family-names: Kang
     given-names: Eric
     affiliation: BeatAPI
-    email: support@beatapi.io
-version: 1.1.0
-doi: 10.5281/zenodo.24916393
-date-released: 2026-12-07
+    email: eric@beatapi.io
+    orcid: "https://orcid.org/0009-0002-6144-6893"
+version: 2026.12.3
+doi: 10.5281/zenodo.24916392
+date-released: 2026-12-20
+repository-code: "https://github.com/BeatAPI/multimodal-api-pricing-benchmark"
 license:
   - CC-BY-4.0
   - MIT
 preferred-citation:
-  doi: 10.5281/zenodo.24916393
+  doi: 10.5281/zenodo.24916392
   type: report
-  title: "Effective Cost and Reliability Audit of Multimodal Video and Image Generation APIs (2026): Cross-Platform Unit Pricing, Normalization, and Retry Overhead"
+  title: "Price Dispersion and Retry-Adjusted Unit Economics of Multimodal Generative Media APIs (2026): Cross-Platform Normalization and Sensitivity Modeling"
   authors:
     - family-names: Kang
       given-names: Eric
       affiliation: BeatAPI
+      email: eric@beatapi.io
+      orcid: "https://orcid.org/0009-0002-6144-6893"
   institution:
     name: BeatAPI
+  version: "1.3 (v2026.12.3)"
   year: 2026
   month: 12

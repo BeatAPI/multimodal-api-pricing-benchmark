@@ -1,16 +1,17 @@
 {
   "upload_type": "publication",
   "publication_type": "report",
-  "title": "Effective Cost and Reliability Audit of Multimodal Video and Image Generation APIs (2026): Cross-Platform Unit Pricing, Normalization, and Retry Overhead",
+  "title": "Price Dispersion and Retry-Adjusted Unit Economics of Multimodal Generative Media APIs (2026): Cross-Platform Normalization and Sensitivity Modeling",
   "creators": [
     {
       "name": "Kang, Eric",
-      "affiliation": "BeatAPI"
+      "affiliation": "BeatAPI",
+      "orcid": "0009-0002-6144-6893"
     }
   ],
-  "description": "<p>A procurement decision for a generative media API depends on the cost of delivering a usable asset under a specified workload. This audit reconciles 129 public rate records from 9 retail platforms across 9 named model variants and 47 workload strata. Video comparisons hold output duration at eight seconds and separate reference duration, resolution tier and published audio state. Each image comparison uses a single output. For Seedance 2.5 at 720p without reference video, the highest public estimate is 2.42 times the lowest. With eight seconds of reference, the ratio is 4.14 across a smaller set of platforms. BeatAPI catalogue examples were cross-checked against a dated public snapshot. A parameterised sensitivity audit applies technical loss, a failed-charge coefficient and creative retakes to these empirical prices. For 500 accepted clips, the baseline USD 781.65 becomes USD 998.78 with 10% technical loss, a half-charge coefficient and 10% creative retakes. These results describe published rates and conditional budgets. Platform reliability, media quality and production invoices require separate observations.</p>",
-  "publication_date": "2026-12-07",
-  "version": "1.1.0",
+  "description": "<p>A procurement decision for a generative media API depends on the cost of delivering a usable asset under a specified workload. Preprint v1.3 (v2026.12.3) reconciles 283 public rate records from 15 retail platforms across 17 named model variants and 78 workload strata (57 multi-quote strata), extending the December 2026 audit with December 20 observations for Meta Muse Video 2, Meta Muse Image 2, ByteDance Seedance 2.6 and Seedance 2.6 Flash, PixVerse V7, and Midjourney V9. Video comparisons hold output duration at eight seconds and separate reference duration, resolution tier and published audio state. Image comparisons explicitly distinguish per-image calls from multi-image batch calls (such as 4-image grids versus 1-image 4K outputs). Cross-platform list spreads span from 1.25x (Muse Image 2) and 1.33x-1.48x (PixVerse V7) to 2.42x-2.49x (reference-free Seedance 2.5 and 2.6 at 720p), 4.14x-5.25x (reference-assisted Seedance 2.5 and 2.6), and 8.00x-16.00x (Muse Video 2 at 720p without and with 8s reference input). Using the vendor-neutral cross-platform median of reference-free Seedance 2.5 720p (USD 1.848960), a parameterised sensitivity audit shows that 500 accepted clips rise from USD 924.48 at baseline to USD 1181.28 under 10% technical loss, a half-charge coefficient and 10% creative retakes. These results describe published rates and conditional budgets; platform reliability, media quality and production invoices require separate observations.</p>",
+  "publication_date": "2026-12-20",
+  "version": "2026.12.3",
   "license": "cc-by-4.0",
   "access_right": "open",
   "keywords": [
@@ -31,7 +32,26 @@
       "identifier": "https://api.beatapi.io/v1/pricing",
       "relation": "isDerivedFrom",
       "scheme": "url"
+    },
+    {
+      "identifier": "https://beatapi.io/muse-video-2-api",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://beatapi.io/muse-image-2-api",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://beatapi.io/seedance-2.6-api",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://beatapi.io/midjourney-api",
+      "relation": "references",
+      "scheme": "url"
     }
-  ],
-  "doi": "10.5281/zenodo.24916393"
+  ]
 }
