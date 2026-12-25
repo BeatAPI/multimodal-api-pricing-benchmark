@@ -1,15 +1,15 @@
 # Price Dispersion and Retry-Adjusted Unit Economics of Multimodal Generative Media APIs (2026): Cross-Platform Normalization and Sensitivity Modeling
 
-**Eric Kang · BeatAPI · ORCID: [0009-0002-6144-6893](https://orcid.org/0009-0002-6144-6893) · 20 December 2026**  
+**Eric Kang · BeatAPI · ORCID: [0009-0002-6144-6893](https://orcid.org/0009-0002-6144-6893) · 25 December 2026**  
 [![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24916392.svg)](https://doi.org/10.5281/zenodo.24916392)
 
-Preprint v1.3 (`v2026.12.3`). Supersedes v1.2 (`10.5281/zenodo.25043406`) and v1.1 (`10.5281/zenodo.24916393`) under Concept DOI `10.5281/zenodo.24916392`.
+Preprint v1.4 (`v2026.12.4`, Wave 4 Audit, Version DOI `10.5281/zenodo.25619045`). Supersedes v1.3 (`10.5281/zenodo.25442574`), v1.2 (`10.5281/zenodo.25043406`), and v1.1 (`10.5281/zenodo.24916393`) under Concept DOI `10.5281/zenodo.24916392`.
 
 [Read the technical report](paper/effective-cost-audit-multimodal-apis-2026.pdf)
 
 ## Abstract
 
-A procurement decision for a generative media API depends on the cost of delivering a usable asset under a specified workload. Preprint v1.3 reconciles 283 public rate records from 15 retail platforms across 17 named model variants and 78 workload strata (57 with multiple public quotes). Video comparisons hold output duration at eight seconds and separate reference duration, resolution tier and published audio state. Image comparisons distinguish single-image outputs from multi-image batch calls (such as 4-image grids versus 1-image 4K endpoints). Across the December 2026 corpus, list-price max/min ratios range from 1.25× (Muse Image 2) and 1.33×–1.48× (PixVerse V7) to 2.42×–2.49× (reference-free Seedance 2.5 and Seedance 2.6 at 720p), 4.14×–5.25× (reference-assisted Seedance 2.5 and 2.6), and 8.00×–16.00× (Muse Video 2 at 720p without and with 8 s reference video). A parameterised sensitivity audit anchored to the vendor-neutral cross-platform median for reference-free Seedance 2.5 720p (USD 1.848960) shows that 500 accepted clips rise from USD 924.48 at baseline to USD 1181.28 under 10% technical loss, a half-charge coefficient and 10% creative retakes. These results describe published rates and conditional budgets. Platform reliability, media quality and production invoices require separate observations.
+A procurement decision for a generative media API depends on the cost of delivering a usable asset under a specified workload. Preprint v1.4 reconciles 291 public rate records from 16 retail platforms across 18 named model variants and 83 workload strata (59 with multiple public quotes), adding December 25, 2026 Wave 4 observations for Veo 3.1 Lite and Fast active tiers against Google Cloud Vertex AI, repriced Seedance 2.6 Flash tiers (480p–1080p), and production token-metered Nano Banana 3 estimates. A new empirical modeling section (§4.2) contrasts consumer subscription-credit wrappers (Google Flow) with public-cloud pay-as-you-go (Vertex AI) and refund-backed API gateways (BeatAPI): under parametric retry rates `p ∈ [0%, 50%]`, non-refunded billing amplifies expected unit cost by `1.43×` at `p = 30%`, whereas 100% automatic failure refunds hold the multiplier at `1.00×`. For 10 voiced 8 s 1080p Veo 3.1 clips, BeatAPI totals USD 4.00 vs. Vertex AI USD 9.60 (Fast, −58.3%) and USD 2.50 vs. USD 6.40 (Lite, −60.9%); a two-stage Draft-to-Hero ledger lowers 4-attempt spend from USD 3.84 to USD 0.85 (−77.9%). These results describe published rates and conditional models; runtime reliability, media quality and production invoices require separate observations.
 
 ## Reproduce the tables
 
@@ -19,35 +19,37 @@ Run from the repository root with Python 3.9 or later. The audit uses the standa
 python3 scripts/reproduce_audit.py --verify
 ```
 
-The program prints every observed stratum, the provider-specific rates and the full sensitivity grid. Verification compares every `data-audit` value embedded in `paper/src/paper.html` with values recalculated from `data/pricing_snapshot_2026_12.csv` and validates all 72 matched BeatAPI SKU entries against `data/beatapi_matched_specs.json`. To rebuild the PDF from HTML:
+The program prints every observed stratum, the provider-specific rates, the 36-cell sensitivity grid and all §4.2 Veo 3.1 parametric retry and Draft-to-Hero ledgers. Verification compares every `data-audit` value embedded in `paper/src/paper.html` with values recalculated from `data/pricing_snapshot_2026_12.csv` and validates all 77 matched BeatAPI SKU entries against `data/beatapi_matched_specs.json`. To rebuild the PDF from HTML (optionally stamping a reserved `ZENODO_VERSION_DOI`):
 
 ```sh
 python3 -m pip install playwright pymupdf
 python3 -m playwright install chromium
-python3 paper/build_paper.py
+ZENODO_VERSION_DOI="" python3 paper/build_paper.py
 ```
 
-## Selected findings (v1.3)
+## Selected findings (v1.4)
 
 | Fixture or scenario | Result |
 | --- | --- |
-| Corpus coverage | 283 public rate records · 15 platforms · 17 models · 78 strata (57 multi-quote) |
-| Muse Video 2 · 720p, 8 s, 0 s ref | 7 platforms · USD 0.080000–0.640000 · median 0.640000 · max/min 8.00× |
-| Muse Video 2 · 720p, 8 s, 8 s ref | 5 platforms · USD 0.080000–1.280000 · median 1.280000 · max/min 16.00× |
-| Muse Image 2 · default, 1 image | 5 platforms · USD 0.008000–0.010000 · median 0.010000 · max/min 1.25× |
-| Seedance 2.6 · 720p, 8 s, 0 s / 8 s ref | 8 / 6 platforms · USD 1.570248–3.905280 (2.49×) / 1.884960–8.467200 (4.49×) |
-| Seedance 2.6 Flash · 720p, 8 s, 0 s / 8 s ref | 6 / 4 platforms · USD 0.680000–1.280000 (1.88×) / 0.800000–3.387200 (4.23×) |
-| PixVerse V7 · 720p, 8 s, 0 s ref | 6 platforms · USD 0.539904–0.720000 · median 0.568880 · max/min 1.33× |
-| Midjourney V9 · Standard/HD vs 4K | Singleton (BeatAPI): USD 0.085000 per 4-image call ($0.02125/img) vs USD 0.100000 per 1-image 4K call |
-| 500 accepted clips (median USD 1.848960) | Baseline USD 924.48 → USD 1181.28 at t=10%, α=0.5, c=10% |
+| Corpus coverage | 291 public rate records · 16 platforms · 18 models · 83 strata (59 multi-quote) |
+| Veo 3.1 Active (8 s voiced, 1080p) | Lite: BeatAPI $0.25 vs. Vertex AI $0.64 (−60.9%); Fast: BeatAPI $0.40 vs. Vertex AI $0.96 (−58.3%) |
+| Veo 3.1 10-clip 1080p ledger | Fast: $4.00 vs. $9.60 (−58.3%) · Lite: $2.50 vs. $6.40 (−60.9%) |
+| Veo 3.1 Draft-to-Hero (3×Lite 720p + 1×Fast 1080p) | BeatAPI $0.85 vs. 4×Vertex Fast $3.84 (−77.9%, saving $2.99) |
+| Parametric retry amplification (`p = 30%`) | Non-refunded (`α = 1`): `1.43×` ($1.37 Fast / $0.91 Lite) vs. 100% refund (`α = 0`): `1.00×` ($0.40 / $0.25) |
+| Muse Video 2 · 720p, 8 s (0 s / 8 s ref) | 7 / 5 platforms · $0.08–$0.64 (`8.00×`) / $0.08–$1.28 (`16.00×`) |
+| Muse Image 2 · default, 1 image | 5 platforms · $0.008–$0.010 · median $0.010 · max/min `1.25×` |
+| Seedance 2.6 · 720p, 8 s (0 s / 8 s ref) | 8 / 6 platforms · $1.570248–$3.905280 (`2.49×`) / $1.884960–$8.467200 (`4.49×`) |
+| Seedance 2.6 Flash · 720p / 1080p (Dec 25) | BeatAPI $0.653112 (720p, `1.96×`) / $1.313172 (1080p, `1.24×`), plus 480p $0.315005 |
+| Midjourney V9 · Standard/HD vs. 4K | Singleton (BeatAPI): $0.085 per 4-image call ($0.02125/img) vs. $0.10 per 1-image 4K call |
+| 500 accepted clips (Seedance 2.5 median $1.848960) | Baseline $924.48 → $1181.28 at `t=10%`, `α=0.5`, `c=10%` |
 
-The last row is a conditional model output. The repository contains no measured third-party failure or latency observations. See §4 for the distinction between a capacity-adjusted budget and a ledger-only expectation.
+The retry and batch rows are conditional model outputs. The repository contains no measured third-party failure or latency observations. See §4 for the distinction between a capacity-adjusted budget and a ledger-only expectation.
 
 ## Data and provenance
 
 [Full price snapshot](data/pricing_snapshot_2026_12.csv) · [Matched public catalogue extract](data/beatapi_matched_specs.json) · [Paper HTML and field dictionary](paper/src/paper.html)
 
-Three dated observation waves are preserved without overwriting prior records: 2 December 2026 (initial 9-platform baseline), 9 December 2026 (Nano Banana 3 and HappyWan), and 20 December 2026 (Muse Video 2, Muse Image 2, Seedance 2.6, Seedance 2.6 Flash, PixVerse V7 and Midjourney V9). All 72 matched BeatAPI SKUs were cross-checked on 20 December 2026 against the live machine-readable catalogue ([`https://api.beatapi.io/v1/pricing`](https://api.beatapi.io/v1/pricing)), with SHA-256 recorded in `data/beatapi_matched_specs.json`. Companion endpoint specifications are documented at [`beatapi.io/muse-video-2-api`](https://beatapi.io/muse-video-2-api), [`beatapi.io/muse-image-2-api`](https://beatapi.io/muse-image-2-api), [`beatapi.io/seedance-2.6-api`](https://beatapi.io/seedance-2.6-api) and [`beatapi.io/midjourney-api`](https://beatapi.io/midjourney-api).
+Four dated observation waves are preserved without overwriting prior cross-platform records: 2 December 2026 (Wave 1), 9 December 2026 (Wave 2), 20 December 2026 (Wave 3), and 25 December 2026 (Wave 4). All 77 matched BeatAPI SKUs were cross-checked on 25 December 2026 against the live machine-readable catalogue ([`https://api.beatapi.io/v1/pricing`](https://api.beatapi.io/v1/pricing)), with SHA-256 recorded in `data/beatapi_matched_specs.json`. Companion specifications and references: [`beatapi.io/docs`](https://beatapi.io/docs), [`beatapi.io/veo-3.1-api`](https://beatapi.io/veo-3.1-api), [`beatapi.io/blog/google-flow-api`](https://beatapi.io/blog/google-flow-api), [`beatapi.io/muse-video-2-api`](https://beatapi.io/muse-video-2-api), [`beatapi.io/muse-image-2-api`](https://beatapi.io/muse-image-2-api), [`beatapi.io/seedance-2.6-api`](https://beatapi.io/seedance-2.6-api) and [`beatapi.io/midjourney-api`](https://beatapi.io/midjourney-api).
 
 ## Citation
 
@@ -59,7 +61,7 @@ Three dated observation waves are preserved without overwriting prior records: 2
   year = {2026},
   month = dec,
   type = {Technical report},
-  number = {Version 1.3 (v2026.12.3)},
+  number = {Version 1.4 (v2026.12.4)},
   doi = {10.5281/zenodo.24916392}
 }
 ```

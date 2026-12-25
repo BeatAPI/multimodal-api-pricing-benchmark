@@ -8,15 +8,15 @@ authors:
     affiliation: BeatAPI
     email: eric@beatapi.io
     orcid: "https://orcid.org/0009-0002-6144-6893"
-version: 2026.12.3
-doi: 10.5281/zenodo.24916392
-date-released: 2026-12-20
+version: 2026.12.4
+doi: 10.5281/zenodo.25619045
+date-released: 2026-12-25
 repository-code: "https://github.com/BeatAPI/multimodal-api-pricing-benchmark"
 license:
   - CC-BY-4.0
   - MIT
 preferred-citation:
-  doi: 10.5281/zenodo.24916392
+  doi: 10.5281/zenodo.25619045
   type: report
   title: "Price Dispersion and Retry-Adjusted Unit Economics of Multimodal Generative Media APIs (2026): Cross-Platform Normalization and Sensitivity Modeling"
   authors:
@@ -27,6 +27,6 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0002-6144-6893"
   institution:
     name: BeatAPI
-  version: "1.3 (v2026.12.3)"
+  version: "1.4 (v2026.12.4)"
   year: 2026
   month: 12

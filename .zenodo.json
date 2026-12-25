@@ -9,13 +9,15 @@
       "orcid": "0009-0002-6144-6893"
     }
   ],
-  "description": "<p>A procurement decision for a generative media API depends on the cost of delivering a usable asset under a specified workload. Preprint v1.3 (v2026.12.3) reconciles 283 public rate records from 15 retail platforms across 17 named model variants and 78 workload strata (57 multi-quote strata), extending the December 2026 audit with December 20 observations for Meta Muse Video 2, Meta Muse Image 2, ByteDance Seedance 2.6 and Seedance 2.6 Flash, PixVerse V7, and Midjourney V9. Video comparisons hold output duration at eight seconds and separate reference duration, resolution tier and published audio state. Image comparisons explicitly distinguish per-image calls from multi-image batch calls (such as 4-image grids versus 1-image 4K outputs). Cross-platform list spreads span from 1.25x (Muse Image 2) and 1.33x-1.48x (PixVerse V7) to 2.42x-2.49x (reference-free Seedance 2.5 and 2.6 at 720p), 4.14x-5.25x (reference-assisted Seedance 2.5 and 2.6), and 8.00x-16.00x (Muse Video 2 at 720p without and with 8s reference input). Using the vendor-neutral cross-platform median of reference-free Seedance 2.5 720p (USD 1.848960), a parameterised sensitivity audit shows that 500 accepted clips rise from USD 924.48 at baseline to USD 1181.28 under 10% technical loss, a half-charge coefficient and 10% creative retakes. These results describe published rates and conditional budgets; platform reliability, media quality and production invoices require separate observations.</p>",
-  "publication_date": "2026-12-20",
-  "version": "2026.12.3",
+  "description": "<p>A procurement decision for a generative media API depends on the cost of delivering a usable asset under a specified workload. Preprint v1.4 (v2026.12.4, Wave 4 Audit) reconciles 291 public rate records from 16 retail platforms across 18 named model variants and 83 workload strata (59 multi-quote strata), adding December 25, 2026 observations for Veo 3.1 Lite and Fast active schedules against Google Cloud Vertex AI, repriced Seedance 2.6 Flash tiers (480p-1080p), and production token-metered Nano Banana 3 estimates. A new empirical modeling section compares consumer subscription-credit wrappers (Google Flow), public-cloud pay-as-you-go (Vertex AI), and refund-backed API gateways (BeatAPI): under parametric retry rates p in [0%, 50%], non-refunded billing amplifies expected unit cost by 1.43x at p = 30%, whereas 100% automatic failure refunds lock the multiplier at 1.00x. For 10 voiced 8s 1080p Veo 3.1 clips, BeatAPI totals USD 4.00 vs. Vertex AI USD 9.60 (Fast, -58.3%) and USD 2.50 vs. USD 6.40 (Lite, -60.9%); a two-stage Draft-to-Hero ledger reduces 4-attempt spend from USD 3.84 to USD 0.85 (-77.9%). These results describe published rates and conditional models; platform reliability, media quality and production invoices require separate observations.</p>",
+  "publication_date": "2026-12-25",
+  "version": "2026.12.4",
   "license": "cc-by-4.0",
   "access_right": "open",
   "keywords": [
     "multimodal generative APIs",
+    "Veo 3.1",
+    "Google Flow",
     "cross-platform pricing",
     "unit normalization",
     "retry overhead",
@@ -31,6 +33,21 @@
     {
       "identifier": "https://api.beatapi.io/v1/pricing",
       "relation": "isDerivedFrom",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://beatapi.io/docs",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://beatapi.io/veo-3.1-api",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://beatapi.io/blog/google-flow-api",
+      "relation": "references",
       "scheme": "url"
     },
     {

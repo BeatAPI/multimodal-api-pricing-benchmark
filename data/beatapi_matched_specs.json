@@ -1,24 +1,27 @@
 {
-  "checked": "2026-12-20",
-  "snapshot_sha256": "abb17c7b102bdd16d28fa34348d4f2a7d8359bc1d752e967bb04554581a039bb",
+  "checked": "2026-12-25",
+  "checkedAt": "2026-12-25",
+  "snapshot_sha256": "14d7022cfd039952a410708bc1b507986c25efac15868e862c8dc819624448f8",
+  "checked_dec20_sha256": "abb17c7b102bdd16d28fa34348d4f2a7d8359bc1d752e967bb04554581a039bb",
+  "checked_dec07_sha256": "ee3f1dced97d8885b70d1d28c5ea8fd567d34d660c3ad4f2c1ce4ab0e03e5e5b",
   "specs": [
     {
       "model": "Nano Banana Pro",
       "id": "nano-banana-pro-1k",
       "spec": "1 image \u00b7 1K",
-      "usd": 0.039
+      "usd": 0.024
     },
     {
       "model": "Nano Banana Pro",
       "id": "nano-banana-pro-2k",
       "spec": "1 image \u00b7 2K",
-      "usd": 0.039
+      "usd": 0.024
     },
     {
       "model": "Nano Banana Pro",
       "id": "nano-banana-pro-4k",
       "spec": "1 image \u00b7 4K",
-      "usd": 0.044
+      "usd": 0.032
     },
     {
       "model": "Seedream 5.5",
@@ -273,20 +276,28 @@
       "usd": 1.2474
     },
     {
-      "id": "nano-banana-3-beta-1k",
-      "usd": 0.025
+      "model": "Nano Banana 3",
+      "id": "nano-banana-3-1k",
+      "spec": "1 image \u00b7 1K \u00b7 estimate at the listed image tokens",
+      "usd": 0.022848
     },
     {
-      "id": "nano-banana-3-beta-2k",
-      "usd": 0.025
+      "model": "Nano Banana 3",
+      "id": "nano-banana-3-2k",
+      "spec": "1 image \u00b7 2K \u00b7 estimate at the listed image tokens",
+      "usd": 0.034272
     },
     {
-      "id": "nano-banana-3-beta-4k",
-      "usd": 0.035
+      "model": "Nano Banana 3",
+      "id": "nano-banana-3-4k",
+      "spec": "1 image \u00b7 4K \u00b7 estimate at the listed image tokens",
+      "usd": 0.077112
     },
     {
-      "id": "nano-banana-3-beta-8k",
-      "usd": 0.05
+      "model": "Nano Banana 3",
+      "id": "nano-banana-3-8k",
+      "spec": "1 image \u00b7 8K \u00b7 estimate at the listed image tokens",
+      "usd": 0.231336
     },
     {
       "model": "Muse Video 2",
@@ -340,25 +351,25 @@
       "model": "Seedance 2.6 Flash",
       "id": "seedance-2.6-flash-720p",
       "spec": "8 sec \u00b7 720p",
-      "usd": 1.028304
+      "usd": 0.653112
     },
     {
       "model": "Seedance 2.6 Flash",
       "id": "seedance-2.6-flash-720p-v2v",
       "spec": "8 sec \u00b7 720p_v2v \u00b7 with video input \u00b7 8 sec reference",
-      "usd": 1.2474
+      "usd": 0.77616
     },
     {
       "model": "Seedance 2.6 Flash",
       "id": "seedance-2.6-flash-1080p",
       "spec": "8 sec \u00b7 1080p",
-      "usd": 2.563812
+      "usd": 1.313172
     },
     {
       "model": "Seedance 2.6 Flash",
       "id": "seedance-2.6-flash-1080p-v2v",
       "spec": "8 sec \u00b7 1080p_v2v \u00b7 with video input \u00b7 8 sec reference",
-      "usd": 3.1185
+      "usd": 1.55925
     },
     {
       "model": "PixVerse V7",
@@ -425,8 +436,36 @@
       "id": "mj-v9-4k",
       "spec": "1 image \u00b7 4k",
       "usd": 0.1
+    },
+    {
+      "model": "Veo 3.1 Lite",
+      "id": "veo-3.1-lite-720p",
+      "spec": "8 sec \u00b7 Lite \u00b7 720p \u00b7 audio",
+      "usd": 0.15
+    },
+    {
+      "model": "Veo 3.1 Lite",
+      "id": "veo-3.1-lite-1080p",
+      "spec": "8 sec \u00b7 Lite \u00b7 1080p \u00b7 audio",
+      "usd": 0.25
+    },
+    {
+      "model": "Veo 3.1 Lite",
+      "id": "veo-3.1-lite-4k",
+      "spec": "8 sec \u00b7 Lite \u00b7 4k \u00b7 audio",
+      "usd": 0.75
+    },
+    {
+      "model": "Seedance 2.6 Flash",
+      "id": "seedance-2.6-flash-480p",
+      "spec": "8 sec \u00b7 480p",
+      "usd": 0.315005
+    },
+    {
+      "model": "Seedance 2.6 Flash",
+      "id": "seedance-2.6-flash-480p-v2v",
+      "spec": "8 sec \u00b7 480p_v2v \u00b7 with video input \u00b7 8 sec reference",
+      "usd": 0.386694
     }
-  ],
-  "checkedAt": "2026-12-20",
-  "checked_dec07_sha256": "ee3f1dced97d8885b70d1d28c5ea8fd567d34d660c3ad4f2c1ce4ab0e03e5e5b"
+  ]
 }
