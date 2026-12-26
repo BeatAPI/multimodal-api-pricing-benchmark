@@ -66,7 +66,7 @@ h1 .compound { white-space: nowrap; }
 <meta content="Eric Kang" name="citation_author"/>
 <meta content="2026/12/26" name="citation_publication_date"/>
 <meta content="Price Dispersion and Retry-Adjusted Unit Economics of Multimodal Generative Media APIs (2026): Cross-Platform Normalization and Sensitivity Modeling" name="citation_title"/>
-<meta content="10.5281/zenodo.24916392" name="citation_doi"/>
+<meta content="10.5281/zenodo.25661924" name="citation_doi"/>
 </head><body>
 
 <!-- PAGE 1 -->
@@ -80,7 +80,7 @@ h1 .compound { white-space: nowrap; }
 <p>Procurement teams encounter prices per million tokens, output second, combined input and output second, subscription credit or multi-image call. Converting these prices to dollars still leaves different units. For example, one platform may charge for a reference video by its duration while another includes it in the price of the output. A single reference image can also serve several language versions. The cost of the image then belongs to the batch.</p>
 <p>Three questions guide the audit. How far do public prices diverge for comparable workloads? How do billing rules change the cost of technical retries? How much do successful renders discarded during review add to the cost of a usable clip? Sections 2–3 compare retail fixtures. Section 4 separates technical failure, editorial selection and the number of versions that a producer needs to deliver.</p>
 <p>Consider a production order for 100 clips. If one in five completed takes fails review, commissioning 100 attempts yields 80 usable clips in expectation. A commitment to deliver 100 usable clips calls for 125 attempts on average under independent rejection. We report both budgets so that the denominator is explicit when a buyer compares a quoted rate with a production ledger.</p>
-<div class="footnote">Series DOI 10.5281/zenodo.24916392. Previous edition v1.4, DOI 10.5281/zenodo.25619045.<span id="footnote-version-doi"></span> The author is affiliated with <a href="https://beatapi.io">BeatAPI</a>, a platform in the sample. Public specifications are available in the <a href="https://beatapi.io/docs">API documentation</a>.</div>
+<div class="footnote">Version DOI <span data-version-doi>10.5281/zenodo.25661924</span>. Series DOI 10.5281/zenodo.24916392. The author is affiliated with <a href="https://beatapi.io">BeatAPI</a>, a platform in the sample. Public specifications are available in the <a href="https://beatapi.io/docs">API documentation</a>.</div>
 </main><footer>1</footer></section>
 
 <!-- PAGE 2 -->
@@ -369,7 +369,9 @@ h1 .compound { white-space: nowrap; }
 <p>The offline script checks all <span data-audit="specs">86</span> strata, the 36 budget cells, the Veo scenarios, both case ledgers and the six scale scenarios against marked values in the HTML. It uses decimal inputs and rounds half up at display time. The optional archive check requires the source files listed in the provenance manifest.</p>
 <div class="caption"><b>Table 12:</b> Fields in the archived pricing snapshot (data/pricing_snapshot_2026_12.csv).</div>
 <table><thead><tr><th>CSV field(s)</th><th>Definition</th></tr></thead><tbody><tr><td>model, media, provider</td><td>Named model variant, media class (Video or Image) and public retail storefront.</td></tr><tr><td>resolution, output_seconds, reference_seconds, audio</td><td>Output tier (including batch cardinality for multi-image calls), clip duration (blank for images), input-video duration and documented audio state.</td></tr><tr><td>usd_per_output, source_rate, source_unit, billed_units</td><td>Normalized list price in USD, source unit rate, unit label and billable quantity.</td></tr><tr><td>event_usd_per_output, event_source_rate</td><td>Optional temporary event or promotional prices. Blank indicates no separate promo recorded.</td></tr><tr><td>rate_basis, notes</td><td>Distinguish budget example, token estimate, published rate, per-call price and listed route. Notes qualify settlement, lifecycle retirements and launch-discount terms.</td></tr><tr><td>source, checked, snapshot_id</td><td>Evidence URL, ISO price-check date and optional matched BeatAPI SKU.</td></tr><tr><td>index_usd, index_checked, index_source</td><td>Original index amount, observation date and source, retained verbatim for longitudinal comparison.</td></tr></tbody></table>
-<p>Original code uses the MIT license [23]. The report and original compilation use CC BY 4.0 [22]. Third-party source rights remain with their owners. Series DOI 10.5281/zenodo.24916392.</p>
+<p>Original code uses the MIT license [23]. The report and original compilation use CC BY 4.0 [22]. Third-party source rights remain with their owners.</p>
+<h3>Version history</h3>
+<p>Preprint v2.0 (release v2026.12.5, version 2.0.0), DOI <span data-version-doi>10.5281/zenodo.25661924</span>, updates v1.4 (release v2026.12.4, DOI 10.5281/zenodo.25619045). The series DOI is 10.5281/zenodo.24916392.</p>
 <h3>References</h3>
 <div class="refs">
 <div class="reference" id="ref-1"><span class="refno">[1]</span>Malika Aubakirova, Alex Atallah, Chris Clark, Justin Summerville, Anjney Midha (2026). State of AI: An Empirical 100 Trillion Token Study with OpenRouter. arXiv:2601.10088. https://arxiv.org/abs/2601.10088.</div>

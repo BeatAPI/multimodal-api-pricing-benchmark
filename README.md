@@ -6,6 +6,8 @@
 
 **v2.0 · 2026 Q4 Final Edition** · Data cutoff 26 December 2026
 
+[Release v2026.12.5](https://github.com/BeatAPI/multimodal-api-pricing-benchmark/releases/tag/v2026.12.5) · Version `2.0.0` · [Version DOI 10.5281/zenodo.25661924](https://doi.org/10.5281/zenodo.25661924)
+
 [Read the paper](paper/effective-cost-audit-multimodal-apis-2026.pdf) · [Rate records](data/pricing_snapshot_2026_12.csv) · [Batch costs](data/batch_costs.csv) · [HTML](paper/src/paper.html)
 
 An eight-second product video cost $0.08 to render. Once the producer paid for the product photograph and keyframes and excluded two takes, the bill came to **$0.1455 per retained candidate**. Section 4.3 reconstructs this batch and a multilingual demonstration with a different accounting basis.
@@ -48,12 +50,12 @@ To rebuild the PDF, install STIXGeneral (regular, bold and italic faces), then r
 ```sh
 python3 -m pip install playwright pymupdf
 python3 -m playwright install chromium
-python3 paper/build_paper.py
+ZENODO_VERSION_DOI=10.5281/zenodo.25661924 python3 paper/build_paper.py
 ```
 
 ## Citation
 
-The concept DOI identifies the series. The previous v1.4 edition (`v2026.12.4`) has version DOI `10.5281/zenodo.25619045`. No new version DOI is claimed here.
+Cite version `2.0.0` (v2026.12.5) with DOI `10.5281/zenodo.25661924`. The concept DOI `10.5281/zenodo.24916392` identifies the series. The previous v1.4 edition (`v2026.12.4`) has version DOI `10.5281/zenodo.25619045`.
 
 ```bibtex
 @techreport{kang2026multimodal,
@@ -62,8 +64,8 @@ The concept DOI identifies the series. The previous v1.4 edition (`v2026.12.4`) 
   institution = {BeatAPI},
   year = {2026},
   month = dec,
-  number = {Version 2.0, 2026 Q4 Final Edition},
-  doi = {10.5281/zenodo.24916392}
+  number = {Version 2.0.0, v2026.12.5, 2026 Q4 Final Edition},
+  doi = {10.5281/zenodo.25661924}
 }
 ```
 

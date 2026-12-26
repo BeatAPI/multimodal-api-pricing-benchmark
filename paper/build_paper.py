@@ -1,6 +1,6 @@
 """Render checked-in HTML with Chromium, verify geometry, and attach PDF metadata.
 Install playwright and pymupdf; set CHROME_BIN or run playwright install chromium.
-Set ZENODO_VERSION_DOI (env var or constant below) to stamp a reserved v2.0 Zenodo DOI in one rebuild.
+ZENODO_VERSION_DOI overrides the version DOI in the HTML source.
 """
 import os
 from pathlib import Path
@@ -9,7 +9,6 @@ import fitz
 from playwright.sync_api import sync_playwright
 
 BASE = Path(__file__).resolve().parent
-ZENODO_CONCEPT_DOI = '10.5281/zenodo.24916392'
 ZENODO_VERSION_DOI = os.environ.get('ZENODO_VERSION_DOI', '').strip()
 
 
@@ -17,15 +16,12 @@ def render(src, dst, browser):
     page = browser.new_page()
     try:
         page.goto(src.as_uri())
-        if ZENODO_VERSION_DOI:
-            page.evaluate(
-                """(vdoi) => {
-                  document.getElementById('footnote-version-doi').textContent = ' Version DOI ' + vdoi + '.';
-                  const m = document.querySelector('meta[name="citation_doi"]');
-                  if (m) m.content = vdoi;
-                }""",
-                ZENODO_VERSION_DOI,
-            )
+        citation = page.locator('meta[name="citation_doi"]')
+        version_doi = ZENODO_VERSION_DOI or citation.get_attribute('content')
+        slots = page.locator('[data-version-doi]')
+        assert version_doi and slots.count() == 2
+        slots.evaluate_all('(nodes, doi) => nodes.forEach(n => n.textContent = doi)', version_doi)
+        citation.evaluate('(node, doi) => node.content = doi', version_doi)
         page.emulate_media(media='print')
         page.evaluate('document.fonts.ready')
         # Chromium may emit unnamed Type 3 subsets for STIX OTF. Inspect the
@@ -52,10 +48,12 @@ def render(src, dst, browser):
         if issues:
             raise ValueError(f'{src.name} layout: {issues[:8]}')
         meta = page.evaluate("""() => [document.title,...['description','keywords'].map(n=>document.querySelector('meta[name='+n+']').content)]""")
-        subject = meta[1] + (f' Version DOI: {ZENODO_VERSION_DOI}' if ZENODO_VERSION_DOI else '')
+        subject = meta[1] + f' Version DOI {version_doi}'
         data = page.pdf(print_background=True, prefer_css_page_size=True, display_header_footer=False)
         with fitz.open(stream=data, filetype='pdf') as doc:
             assert len(doc) == page.locator('.page').count()
+            assert version_doi in doc[0].get_text()
+            assert any('Version history' in p.get_text() and version_doi in p.get_text() for p in doc)
             links = {link.get('uri','').rstrip('/') for sheet in doc for link in sheet.get_links()}
             assert links == {'https://beatapi.io', 'https://beatapi.io/docs'}, links
 
@@ -72,7 +70,7 @@ def render(src, dst, browser):
                 f = Path(td) / dst.name
                 doc.save(f, garbage=4, deflate=True)
                 f.replace(dst)
-            print(dst, len(doc), 'pages', f'(version_doi={ZENODO_VERSION_DOI or "concept-only"})')
+            print(dst, len(doc), 'pages', f'(version_doi={version_doi})')
     finally:
         page.close()
 

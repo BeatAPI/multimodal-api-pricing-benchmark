@@ -9,9 +9,9 @@
       "orcid": "0009-0002-6144-6893"
     }
   ],
-  "description": "<p>2026 Q4 Final Edition (v2.0), Eric Kang · BeatAPI. The audit normalizes 294 public image and video API quotes across 16 retail platforms, 19 model variants and 86 workload strata. It compares dated prices, models technical retries and separates generation attempts from editorial acceptance. The December 26 cutoff adds three Gemini Omni 1.2 Flash observations and reconciles 83 distinct catalogue identifiers.</p><p>Ten e-commerce video renders and their inputs settled for USD 1.163748. Two editorial exclusions raised the cost from USD 0.1164 per attempt to USD 0.1455 per retained candidate. A separate four-language UGC demonstration with one Russian retake totals USD 3.288408 at list prices, or USD 0.8221 per language. This second batch has no account settlement. Six scenarios compare 100 attempts with a target of 100 retained clips. The cases cannot establish population rejection rates.</p>",
+  "description": "<p>An eight-second product video cost USD 0.08 to render. How much did each usable take cost after image preparation and editorial review? We normalize 294 public image and video API quotes across 16 retail platforms, 19 model variants and 86 workload strata. Of these strata, 59 have multiple quotes. We model technical retries under different billing assumptions and examine two production batches. In the first, ten e-commerce videos and their image inputs settled for USD 1.163748. Two successful renders failed offline editorial screening. Cost rose from USD 0.1164 per attempt to USD 0.1455 per retained candidate, a 25% increase. In the second, one shared reference image and five voiced takes across four languages, including a Russian retake, cost an estimated USD 3.288408 at list prices, or USD 0.8221 per language. Account settlements were unavailable for this batch. Six scenarios compare a fixed order of 100 attempts with a target of 100 retained clips. The cases illustrate production costs under specific review decisions. They do not establish platform-wide rejection rates or measure advertising performance.</p><p>Eric Kang · BeatAPI. Preprint v2.0, 2026 Q4 Final Edition. Release v2026.12.5 (2.0.0). Data cutoff 26 December 2026. Version DOI 10.5281/zenodo.25661924. Concept DOI 10.5281/zenodo.24916392.</p>",
   "publication_date": "2026-12-26",
-  "version": "2.0",
+  "version": "2.0.0",
   "license": "cc-by-4.0",
   "access_right": "open",
   "keywords": [
@@ -30,12 +30,22 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://github.com/BeatAPI/multimodal-api-pricing-benchmark/releases/tag/v2026.12.5",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
       "identifier": "https://beatapi.io",
       "relation": "references",
       "scheme": "url"
     },
     {
       "identifier": "https://beatapi.io/docs",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://beatapi.io/pricing",
       "relation": "references",
       "scheme": "url"
     },

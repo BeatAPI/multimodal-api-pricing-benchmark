@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite Eric Kang · BeatAPI, v2.0 (2026 Q4 Final Edition). The DOI identifies the series."
+message: "Cite Eric Kang · BeatAPI, v2.0 (2026 Q4 Final Edition). Release v2026.12.5. Series DOI 10.5281/zenodo.24916392."
 type: dataset
 title: "Price Dispersion and Retry-Adjusted Unit Economics of Multimodal Generative Media APIs (2026): Cross-Platform Normalization and Sensitivity Modeling"
 authors:
@@ -8,15 +8,16 @@ authors:
     affiliation: BeatAPI
     email: eric@beatapi.io
     orcid: "https://orcid.org/0009-0002-6144-6893"
-version: "2.0"
-doi: 10.5281/zenodo.24916392
+version: "2.0.0"
+doi: 10.5281/zenodo.25661924
 date-released: 2026-12-26
-url: "https://beatapi.io"
+url: "https://github.com/BeatAPI/multimodal-api-pricing-benchmark/releases/tag/v2026.12.5"
+repository-code: "https://github.com/BeatAPI/multimodal-api-pricing-benchmark"
 license:
   - CC-BY-4.0
   - MIT
 preferred-citation:
-  doi: 10.5281/zenodo.24916392
+  doi: 10.5281/zenodo.25661924
   type: report
   title: "Price Dispersion and Retry-Adjusted Unit Economics of Multimodal Generative Media APIs (2026): Cross-Platform Normalization and Sensitivity Modeling"
   authors:
@@ -27,6 +28,6 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0002-6144-6893"
   institution:
     name: BeatAPI
-  version: "2.0 (2026 Q4 Final Edition)"
+  version: "2.0.0"
   year: 2026
   month: 12
