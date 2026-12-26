@@ -9,9 +9,9 @@
       "orcid": "0009-0002-6144-6893"
     }
   ],
-  "description": "<p>A procurement decision for a generative media API depends on the cost of delivering a usable asset under a specified workload. Preprint v1.4 (v2026.12.4, Wave 4 Audit) reconciles 291 public rate records from 16 retail platforms across 18 named model variants and 83 workload strata (59 multi-quote strata), adding December 25, 2026 observations for Veo 3.1 Lite and Fast active schedules against Google Cloud Vertex AI, repriced Seedance 2.6 Flash tiers (480p-1080p), and production token-metered Nano Banana 3 estimates. A new empirical modeling section compares consumer subscription-credit wrappers (Google Flow), public-cloud pay-as-you-go (Vertex AI), and refund-backed API gateways (BeatAPI): under parametric retry rates p in [0%, 50%], non-refunded billing amplifies expected unit cost by 1.43x at p = 30%, whereas 100% automatic failure refunds lock the multiplier at 1.00x. For 10 voiced 8s 1080p Veo 3.1 clips, BeatAPI totals USD 4.00 vs. Vertex AI USD 9.60 (Fast, -58.3%) and USD 2.50 vs. USD 6.40 (Lite, -60.9%); a two-stage Draft-to-Hero ledger reduces 4-attempt spend from USD 3.84 to USD 0.85 (-77.9%). These results describe published rates and conditional models; platform reliability, media quality and production invoices require separate observations.</p>",
-  "publication_date": "2026-12-25",
-  "version": "2026.12.4",
+  "description": "<p>2026 Q4 Final Edition (v2.0), Eric Kang · BeatAPI. The audit normalizes 294 public image and video API quotes across 16 retail platforms, 19 model variants and 86 workload strata. It compares dated prices, models technical retries and separates generation attempts from editorial acceptance. The December 26 cutoff adds three Gemini Omni 1.2 Flash observations and reconciles 83 distinct catalogue identifiers.</p><p>Ten e-commerce video renders and their inputs settled for USD 1.163748. Two editorial exclusions raised the cost from USD 0.1164 per attempt to USD 0.1455 per retained candidate. A separate four-language UGC demonstration with one Russian retake totals USD 3.288408 at list prices, or USD 0.8221 per language. This second batch has no account settlement. Six scenarios compare 100 attempts with a target of 100 retained clips. The cases cannot establish population rejection rates.</p>",
+  "publication_date": "2026-12-26",
+  "version": "2.0",
   "license": "cc-by-4.0",
   "access_right": "open",
   "keywords": [
@@ -22,17 +22,16 @@
     "unit normalization",
     "retry overhead",
     "effective cost modeling",
-    "empirical benchmark"
+    "empirical benchmark",
+    "e-commerce video",
+    "multilingual UGC",
+    "editorial rejection",
+    "Gemini Omni 1.2 Flash"
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/erickkkyt/media-rate-index",
-      "relation": "isDerivedFrom",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://api.beatapi.io/v1/pricing",
-      "relation": "isDerivedFrom",
+      "identifier": "https://beatapi.io",
+      "relation": "references",
       "scheme": "url"
     },
     {
@@ -41,34 +40,9 @@
       "scheme": "url"
     },
     {
-      "identifier": "https://beatapi.io/veo-3.1-api",
-      "relation": "references",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://beatapi.io/blog/google-flow-api",
-      "relation": "references",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://beatapi.io/muse-video-2-api",
-      "relation": "references",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://beatapi.io/muse-image-2-api",
-      "relation": "references",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://beatapi.io/seedance-2.6-api",
-      "relation": "references",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://beatapi.io/midjourney-api",
-      "relation": "references",
-      "scheme": "url"
+      "identifier": "10.5281/zenodo.25624774",
+      "scheme": "doi",
+      "relation": "references"
     }
   ]
 }

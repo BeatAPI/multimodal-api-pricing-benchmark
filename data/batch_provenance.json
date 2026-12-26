@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-25",
+  "currency": "USD",
+  "source_sha256": {
+    "2026-12-25_One_Photo_Ten_Video_Ads/v3/guide/settled.json": "849d37ba0cc56d7ea7f3e53f082432703161d71fe2d2d4aabe3ad216aaa46c70",
+    "2026-12-25_One_Photo_Ten_Video_Ads/v3/guide/ledger.csv": "77ceb11691d8bb4de7d8f9f4d2d6572690824b0825840564ee4da2cabdd742a7",
+    "2026-12-25_One_Photo_Ten_Video_Ads/v3/guide/pricing-excerpt.json": "646a6e107b0d66c801c794e4f5f82395d9999aa9cd8cee6fab223d8e5239824b",
+    "2026-12-25_One_Photo_Ten_Video_Ads/v3/guide/README.md": "45034822d49b166e3a9b55f2f1dc97f7b87e37bc1f72ce0c1fb532c7596d5c08",
+    "2026-12-25_Reusable_AI_UGC_Spokesperson/v2/费用.csv": "554071e8c5ee363419acee0a5007eaeabeafecf1712ae0ce9e9018778936c44f",
+    "2026-12-25_Reusable_AI_UGC_Spokesperson/v2/交接单.md": "81717d87dcfea2f730007b84e0523b9028b256028934810883b4ecf44eee056f"
+  },
+  "extract_sha256": "8e364e24deebd243e73cee9cececdde3ec82ed3e7cf731c9cfedaa4ec4a21c1f"
+}

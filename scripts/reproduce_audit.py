@@ -7,18 +7,17 @@ from decimal import Decimal as D, ROUND_HALF_UP
 from html.parser import HTMLParser
 from pathlib import Path
 from statistics import median
+from q4_evidence import batches, catalogue
 
 ROOT = Path(__file__).resolve().parents[1]
 KEY = ('model', 'resolution', 'output_seconds', 'reference_seconds', 'audio')
-ZENODO_CONCEPT_DOI = '10.5281/zenodo.24916392'
-ZENODO_VERSION_DOI = ''  # Set reserved v1.4 Zenodo version DOI here before final PDF rebuild
 
 
 def fmt(value, places=4):
     return format(D(value).quantize(D(1).scaleb(-places), rounding=ROUND_HALF_UP), 'f')
 
 
-def compute():
+def compute(archive_root=None):
     with (ROOT / 'data/pricing_snapshot_2026_12.csv').open() as f:
         rows = list(csv.DictReader(f))
     evidence = json.loads((ROOT / 'data/beatapi_matched_specs.json').read_text())
@@ -26,11 +25,10 @@ def compute():
     groups = defaultdict(list)
     for row in rows:
         assert row['source'].startswith('https://') and row['checked'], row
-        assert abs(D(row['source_rate']) * D(row['billed_units']) -
-                   D(row['usd_per_output'])) <= D('0.000001'), row
+        units = D(row['billed_units'])
+        assert D(row['source_rate']) * units == D(row['usd_per_output']), row
         if row['event_source_rate'] and row['event_usd_per_output']:
-            assert abs(D(row['event_source_rate']) * D(row['billed_units']) -
-                       D(row['event_usd_per_output'])) <= D('0.000001'), row
+            assert D(row['event_source_rate']) * units == D(row['event_usd_per_output']), row
         if row['snapshot_id']:
             assert D(row['usd_per_output']) == prices[row['snapshot_id']], row
         groups[tuple(row[k] for k in KEY)].append(row)
@@ -43,6 +41,8 @@ def compute():
         'changed': str(sum(D(r['index_usd']) != D(r['usd_per_output']) for r in rows)),
         'multi': str(sum(len(rs) > 1 for rs in groups.values())),
     }
+    values.update(catalogue(evidence, rows, fmt))
+    values.update(batches(prices, fmt, archive_root))
     spreads = []
     for key, records in sorted(groups.items()):
         assert len({r['provider'] for r in records}) == len(records), key
@@ -143,9 +143,16 @@ class PaperNumbers(HTMLParser):
         super().__init__()
         self.key = None
         self.values = []
+        self.links = set()
+        self.scale_bars = []
 
     def handle_starttag(self, tag, attrs):
-        key = dict(attrs).get('data-audit')
+        attrs = dict(attrs)
+        if tag == 'a':
+            self.links.add(attrs.get('href'))
+        if tag == 'rect' and attrs.get('x') == '58' and attrs.get('height') == '17':
+            self.scale_bars.append(D(attrs['width']))
+        key = attrs.get('data-audit')
         if key:
             assert self.key is None
             self.key = key
@@ -162,8 +169,11 @@ class PaperNumbers(HTMLParser):
 if __name__ == '__main__':
     args = argparse.ArgumentParser()
     args.add_argument('--verify', action='store_true')
+    args.add_argument('--archive-root', type=Path, help='optional directory containing both original batches')
     opt = args.parse_args()
-    values, groups, scenarios, veo_retry_rows = compute()
+    if not __debug__:
+        raise RuntimeError('Audit requires Python assertions. Disable optimization.')
+    values, groups, scenarios, veo_retry_rows = compute(opt.archive_root)
     print('Model | resolution | output s | reference s | audio | n | min | median | max | max/min')
     for row in groups:
         print(' | '.join(row))
@@ -178,6 +188,9 @@ if __name__ == '__main__':
     if opt.verify:
         parser = PaperNumbers()
         parser.feed((ROOT / 'paper/src/paper.html').read_text())
+        assert parser.links == {'https://beatapi.io', 'https://beatapi.io/docs'}, parser.links
+        assert parser.scale_bars == [D(fmt(D(values[f'scale_{pct}_total']) * 18, 2))
+                                     for pct in range(0, 51, 10)]
         for key, display in parser.values:
             assert values[key] == display, (key, display, values[key])
         used = {k for k, v in parser.values}
@@ -206,11 +219,17 @@ if __name__ == '__main__':
             'veo10_lite_beatapi', 'veo10_lite_vertex', 'veo10_lite_save_pct',
             'd2h_beatapi', 'd2h_vertex', 'd2h_save_pct',
         }
+        required_core.update(k for k in values if k.startswith(('a_', 'b_', 'scale_', 'old_', 'rate_')))
+        required_core.update(('groups_old','groups_now','catalogue_now','catalogue_old','omni_cut','token_rates'))
         missing = required_core - used
         assert not missing, f'missing required audit claims: {missing}'
         assert sum(k.startswith('budget:') for k in used) == 36
         assert len(scenarios) == 36
         assert len(priced := {r[0] for r in groups}) == int(values['models'])
         assert priced and len(groups) == int(values['specs'])
-        assert len(parser.values) >= 210, f'expected >=210 printed numeric claims, got {len(parser.values)}'
-        print(f'PASS: {len(parser.values)} printed data values, {len(groups)} strata, 36 sensitivity cells, and all Veo 3.1 v1.4 hooks verified.')
+        assert len(parser.values) >= 396, f'expected >=396 printed numeric claims, got {len(parser.values)}'
+        print(f"PASS: {len(parser.values)} printed values, {values['records']} quotes, {len(groups)} strata, "
+              f"{values['matched']} matched SKUs, 36 budget cells, Veo retry and draft ledgers, "
+              "3 catalogue snapshots, 27 batch entries, 6 scale scenarios, 0 mismatches.")
+        if opt.archive_root:
+            print('PASS: original source hashes, 21 settlements, 10 ledger pairs and 6 list estimates.')

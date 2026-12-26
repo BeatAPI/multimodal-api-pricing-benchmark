@@ -1,57 +1,57 @@
-# Price Dispersion and Retry-Adjusted Unit Economics of Multimodal Generative Media APIs (2026): Cross-Platform Normalization and Sensitivity Modeling
+# Price Dispersion and Retry-Adjusted Unit Economics of Multimodal Generative Media APIs (2026)
 
-**Eric Kang · BeatAPI · ORCID: [0009-0002-6144-6893](https://orcid.org/0009-0002-6144-6893) · 25 December 2026**  
-[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24916392.svg)](https://doi.org/10.5281/zenodo.24916392)
+**Cross-Platform Normalization and Sensitivity Modeling**
 
-Preprint v1.4 (`v2026.12.4`, Wave 4 Audit, Version DOI `10.5281/zenodo.25619045`). Supersedes v1.3 (`10.5281/zenodo.25442574`), v1.2 (`10.5281/zenodo.25043406`), and v1.1 (`10.5281/zenodo.24916393`) under Concept DOI `10.5281/zenodo.24916392`.
+**Eric Kang · BeatAPI** · `eric@beatapi.io` · ORCID `0009-0002-6144-6893`
 
-[Read the technical report](paper/effective-cost-audit-multimodal-apis-2026.pdf)
+**v2.0 · 2026 Q4 Final Edition** · Data cutoff 26 December 2026
 
-## Abstract
+[Read the paper](paper/effective-cost-audit-multimodal-apis-2026.pdf) · [Rate records](data/pricing_snapshot_2026_12.csv) · [Batch costs](data/batch_costs.csv) · [HTML](paper/src/paper.html)
 
-A procurement decision for a generative media API depends on the cost of delivering a usable asset under a specified workload. Preprint v1.4 reconciles 291 public rate records from 16 retail platforms across 18 named model variants and 83 workload strata (59 with multiple public quotes), adding December 25, 2026 Wave 4 observations for Veo 3.1 Lite and Fast active tiers against Google Cloud Vertex AI, repriced Seedance 2.6 Flash tiers (480p–1080p), and production token-metered Nano Banana 3 estimates. A new empirical modeling section (§4.2) contrasts consumer subscription-credit wrappers (Google Flow) with public-cloud pay-as-you-go (Vertex AI) and refund-backed API gateways (BeatAPI): under parametric retry rates `p ∈ [0%, 50%]`, non-refunded billing amplifies expected unit cost by `1.43×` at `p = 30%`, whereas 100% automatic failure refunds hold the multiplier at `1.00×`. For 10 voiced 8 s 1080p Veo 3.1 clips, BeatAPI totals USD 4.00 vs. Vertex AI USD 9.60 (Fast, −58.3%) and USD 2.50 vs. USD 6.40 (Lite, −60.9%); a two-stage Draft-to-Hero ledger lowers 4-attempt spend from USD 3.84 to USD 0.85 (−77.9%). These results describe published rates and conditional models; runtime reliability, media quality and production invoices require separate observations.
+An eight-second product video cost $0.08 to render. Once the producer paid for the product photograph and keyframes and excluded two takes, the bill came to **$0.1455 per retained candidate**. Section 4.3 reconstructs this batch and a multilingual demonstration with a different accounting basis.
 
-## Reproduce the tables
+| December 25 production archive | Evidence | Generation cost | Editorial outcome |
+| --- | --- | --- | --- |
+| A · Ten 8 s 720p Muse Video 2 ads with native audio | 21 settled tasks, zero refunds | $0.031460 for the shared photograph + $0.332288 for ten Nano Banana 3 keyframes + $0.80 for ten videos = $1.163748. With an existing photograph, $1.132288. | Take 03 cropped the rim. Take 06 had too many ball impacts. Eight candidates remain. $0.1164 per attempt becomes $0.1455 per retained clip (+25%). |
+| B · English, Korean, Japanese and Russian UGC | Six list-price estimates. Debits and refunds unverified. | One $0.022848 image + four voiced 8 s 720p Seedance 2.6 Flash takes at $0.653112 = $2.635296. Reusing the image costs $2.612448 for four takes. | A Russian pronunciation retake raises the estimate to $3.288408, or $0.8221 per language. Video spend rises 25% and the full estimate rises 24.78%. |
 
-Run from the repository root with Python 3.9 or later. The audit uses the standard library and runs offline.
+Retained clips and language slots are editorial candidates. No native-speaker panel certified the four languages. The ledger excludes labor, editing, distribution and unpriced audio production. Neither case estimates a platform-wide rejection rate.
+
+At a hypothetical 20% rejection probability, **100 attempts** with one photograph cost $11.354340 and yield 80 expected candidates. A target of **100 retained clips** requires 125 attempts on average and an expected $14.1851. Table 9 and Figure 5 cover six scenarios under independent rejection and a fixed mean frame-plus-video cost.
+
+## December catalogue reconciliation
+
+The [BeatAPI](https://beatapi.io) public catalogue returned `checkedAt=2026-12-26` with date precision. The HTTP Date was 15:52:21 GMT. Retrieval completed at **2026-12-26 15:52:23.249950 UTC / 23:52:23.249950 BJT**. [Snapshot metadata](data/beatapi_matched_specs.json) includes the response digests and matched SKU extract. [API documentation](https://beatapi.io/docs) provides billing and lifecycle details.
+
+- The [first December 25 capture](data/catalogue_2026_12_25.json) matches the SHA-256 in v1.4. The [later December 25 capture](data/catalogue_2026_12_25_late.json) already contains all changes seen in the [December 26 capture](data/catalogue_2026_12_26.json). Their group payloads match. The catalogue moved from 146 to 147 groups and 626 to 628 specification rows. All 36 supplementary token rates were unchanged. Two time-based flags changed state with identical rules.
+- Gemini Omni 1.2 Flash fell 57.14% across three eight-second tiers. The 720p, 1080p and 4K quotes changed from $0.392000, $0.582400 and $1.170400 to $0.168000, $0.249600 and $0.501600. These are three new single-platform **sample** rows for an existing model. The two new Gemini 3.8 Flash TTS specifications are outside the image/video sample.
+- All 77 previously matched SKU prices were unchanged, including Seedance 2.6 and Flash, Muse Video 2 and Image 2, Midjourney V9, Veo 3.1 Lite and Fast, Nano Banana 3 and MiniMax H3. Three existing HappyWan rows now carry their exact SKU IDs. Together with Gemini Omni this yields 83 distinct identifiers across 84 BeatAPI rows. Two Muse reference conditions share the same tariff.
+- MiniMax H4 is absent from the snapshot. No price or trial is assigned to it. Three legacy Veo Quality rows are excluded because the endpoint documentation reports retirement. The documented Midjourney V9 Standard and HD generate calls return four images despite the catalogue’s generic label. Language-model pricing is addressed separately in Paper 3, DOI `10.5281/zenodo.25624774`, and the public schedule at `https://beatapi.io/pricing`.
+
+The resulting sample has **294 quotes, 19 model variants, 16 platforms and 86 strata**, including 59 with multiple quotes. The four earlier waves contain 129, 45, 109 and 8 rows. Only BeatAPI was rechecked on December 26. Ten current prices are below their original index baselines, including seven reductions already captured in v1.4. Section 4 distinguishes conditional retry budgets from settled usage. Assumed failure charges do not measure third-party billing outcomes or reliability.
+
+## Reproduction
+
+Python 3.9 or later runs all numerical checks offline using the standard library. Both entry points run the same audit.
 
 ```sh
+python3 reproduce_audit.py --verify
 python3 scripts/reproduce_audit.py --verify
 ```
 
-The program prints every observed stratum, the provider-specific rates, the 36-cell sensitivity grid and all §4.2 Veo 3.1 parametric retry and Draft-to-Hero ledgers. Verification compares every `data-audit` value embedded in `paper/src/paper.html` with values recalculated from `data/pricing_snapshot_2026_12.csv` and validates all 77 matched BeatAPI SKU entries against `data/beatapi_matched_specs.json`. To rebuild the PDF from HTML (optionally stamping a reserved `ZENODO_VERSION_DOI`):
+The audit checks exact source-unit arithmetic, catalogue hashes and changes, the extracted ledger, all marked numerical values in the paper, the 36-cell budget grid, Veo ledgers and six scale scenarios. Currency is rounded half up only for presentation. An author with the original archive can add `--archive-root PATH`, where PATH contains both dated production folders named in the [provenance manifest](data/batch_provenance.json). This additionally verifies six original file hashes, settlement amounts and input linkage, the ten scene pairs and the priced worksheet rows. Public files omit task identifiers, prompts and private account data. The offline extract cannot independently authenticate the original account or reproduce subjective editorial decisions.
+
+To rebuild the PDF, install STIXGeneral (regular, bold and italic faces), then run the following commands. Chromium checks actual rendered font use, page geometry and external link targets. A local Chrome installation can also be selected with `CHROME_BIN`.
 
 ```sh
 python3 -m pip install playwright pymupdf
 python3 -m playwright install chromium
-ZENODO_VERSION_DOI="" python3 paper/build_paper.py
+python3 paper/build_paper.py
 ```
 
-## Selected findings (v1.4)
-
-| Fixture or scenario | Result |
-| --- | --- |
-| Corpus coverage | 291 public rate records · 16 platforms · 18 models · 83 strata (59 multi-quote) |
-| Veo 3.1 Active (8 s voiced, 1080p) | Lite: BeatAPI $0.25 vs. Vertex AI $0.64 (−60.9%); Fast: BeatAPI $0.40 vs. Vertex AI $0.96 (−58.3%) |
-| Veo 3.1 10-clip 1080p ledger | Fast: $4.00 vs. $9.60 (−58.3%) · Lite: $2.50 vs. $6.40 (−60.9%) |
-| Veo 3.1 Draft-to-Hero (3×Lite 720p + 1×Fast 1080p) | BeatAPI $0.85 vs. 4×Vertex Fast $3.84 (−77.9%, saving $2.99) |
-| Parametric retry amplification (`p = 30%`) | Non-refunded (`α = 1`): `1.43×` ($1.37 Fast / $0.91 Lite) vs. 100% refund (`α = 0`): `1.00×` ($0.40 / $0.25) |
-| Muse Video 2 · 720p, 8 s (0 s / 8 s ref) | 7 / 5 platforms · $0.08–$0.64 (`8.00×`) / $0.08–$1.28 (`16.00×`) |
-| Muse Image 2 · default, 1 image | 5 platforms · $0.008–$0.010 · median $0.010 · max/min `1.25×` |
-| Seedance 2.6 · 720p, 8 s (0 s / 8 s ref) | 8 / 6 platforms · $1.570248–$3.905280 (`2.49×`) / $1.884960–$8.467200 (`4.49×`) |
-| Seedance 2.6 Flash · 720p / 1080p (Dec 25) | BeatAPI $0.653112 (720p, `1.96×`) / $1.313172 (1080p, `1.24×`), plus 480p $0.315005 |
-| Midjourney V9 · Standard/HD vs. 4K | Singleton (BeatAPI): $0.085 per 4-image call ($0.02125/img) vs. $0.10 per 1-image 4K call |
-| 500 accepted clips (Seedance 2.5 median $1.848960) | Baseline $924.48 → $1181.28 at `t=10%`, `α=0.5`, `c=10%` |
-
-The retry and batch rows are conditional model outputs. The repository contains no measured third-party failure or latency observations. See §4 for the distinction between a capacity-adjusted budget and a ledger-only expectation.
-
-## Data and provenance
-
-[Full price snapshot](data/pricing_snapshot_2026_12.csv) · [Matched public catalogue extract](data/beatapi_matched_specs.json) · [Paper HTML and field dictionary](paper/src/paper.html)
-
-Four dated observation waves are preserved without overwriting prior cross-platform records: 2 December 2026 (Wave 1), 9 December 2026 (Wave 2), 20 December 2026 (Wave 3), and 25 December 2026 (Wave 4). All 77 matched BeatAPI SKUs were cross-checked on 25 December 2026 against the live machine-readable catalogue ([`https://api.beatapi.io/v1/pricing`](https://api.beatapi.io/v1/pricing)), with SHA-256 recorded in `data/beatapi_matched_specs.json`. Companion specifications and references: [`beatapi.io/docs`](https://beatapi.io/docs), [`beatapi.io/veo-3.1-api`](https://beatapi.io/veo-3.1-api), [`beatapi.io/blog/google-flow-api`](https://beatapi.io/blog/google-flow-api), [`beatapi.io/muse-video-2-api`](https://beatapi.io/muse-video-2-api), [`beatapi.io/muse-image-2-api`](https://beatapi.io/muse-image-2-api), [`beatapi.io/seedance-2.6-api`](https://beatapi.io/seedance-2.6-api) and [`beatapi.io/midjourney-api`](https://beatapi.io/midjourney-api).
-
 ## Citation
+
+The concept DOI identifies the series. The previous v1.4 edition (`v2026.12.4`) has version DOI `10.5281/zenodo.25619045`. No new version DOI is claimed here.
 
 ```bibtex
 @techreport{kang2026multimodal,
@@ -60,10 +60,9 @@ Four dated observation waves are preserved without overwriting prior cross-platf
   institution = {BeatAPI},
   year = {2026},
   month = dec,
-  type = {Technical report},
-  number = {Version 1.4 (v2026.12.4)},
+  number = {Version 2.0, 2026 Q4 Final Edition},
   doi = {10.5281/zenodo.24916392}
 }
 ```
 
-[Machine-readable citation](CITATION.cff) · [Licenses](LICENSE). The report and original compilation use CC BY 4.0. Original code uses MIT. Underlying source material retains its own terms.
+[Machine-readable citation](CITATION.cff) · [Licenses](LICENSE). The authored report and compilation use CC BY 4.0. Original code uses MIT. Underlying sources retain their own terms.

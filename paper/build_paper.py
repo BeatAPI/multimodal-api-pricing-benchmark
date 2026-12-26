@@ -1,6 +1,6 @@
 """Render checked-in HTML with Chromium, verify geometry, and attach PDF metadata.
 Install playwright and pymupdf; set CHROME_BIN or run playwright install chromium.
-Set ZENODO_VERSION_DOI (env var or constant below) to stamp a reserved v1.4 Zenodo DOI in one rebuild.
+Set ZENODO_VERSION_DOI (env var or constant below) to stamp a reserved v2.0 Zenodo DOI in one rebuild.
 """
 import os
 from pathlib import Path
@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 BASE = Path(__file__).resolve().parent
 ZENODO_CONCEPT_DOI = '10.5281/zenodo.24916392'
-ZENODO_VERSION_DOI = os.environ.get('ZENODO_VERSION_DOI', '10.5281/zenodo.25619045').strip()
+ZENODO_VERSION_DOI = os.environ.get('ZENODO_VERSION_DOI', '').strip()
 
 
 def render(src, dst, browser):
@@ -20,14 +20,7 @@ def render(src, dst, browser):
         if ZENODO_VERSION_DOI:
             page.evaluate(
                 """(vdoi) => {
-                  const slot = document.getElementById('version-doi-slot');
-                  if (slot) {
-                    slot.innerHTML = ' · Version DOI: <a href="https://doi.org/' + vdoi + '">' + vdoi + '</a>';
-                  }
-                  const fn = document.getElementById('footnote-version-doi');
-                  if (fn) {
-                    fn.innerHTML = ' Version DOI: <a href="https://doi.org/' + vdoi + '">' + vdoi + '</a>.';
-                  }
+                  document.getElementById('footnote-version-doi').textContent = ' Version DOI ' + vdoi + '.';
                   const m = document.querySelector('meta[name="citation_doi"]');
                   if (m) m.content = vdoi;
                 }""",
@@ -35,6 +28,20 @@ def render(src, dst, browser):
             )
         page.emulate_media(media='print')
         page.evaluate('document.fonts.ready')
+        # Chromium may emit unnamed Type 3 subsets for STIX OTF. Inspect the
+        # actual glyph sources during layout, before the PDF loses font names.
+        session = page.context.new_cdp_session(page)
+        session.send('DOM.enable')
+        session.send('CSS.enable')
+        root = session.send('DOM.getDocument')['root']['nodeId']
+        nodes = session.send('DOM.querySelectorAll', dict(nodeId=root, selector='.page *'))['nodeIds']
+        fonts = {}
+        for node in nodes:
+            for face in session.send('CSS.getPlatformFontsForNode', dict(nodeId=node))['fonts']:
+                name = face['familyName']
+                fonts[name] = fonts.get(name, 0) + face['glyphCount']
+        print('Rendered glyphs', fonts)
+        assert set(fonts) == {'STIXGeneral'}, fonts
         issues = page.evaluate("""() => [...document.querySelectorAll('.page')].flatMap((p,i)=>{
           let f=p.querySelector('footer').getBoundingClientRect(),box=p.getBoundingClientRect();
           let nodes=[...p.querySelectorAll('main, main *, h1, h2')].filter(e=>e instanceof HTMLElement);
@@ -49,9 +56,12 @@ def render(src, dst, browser):
         data = page.pdf(print_background=True, prefer_css_page_size=True, display_header_footer=False)
         with fitz.open(stream=data, filetype='pdf') as doc:
             assert len(doc) == page.locator('.page').count()
+            links = {link.get('uri','').rstrip('/') for sheet in doc for link in sheet.get_links()}
+            assert links == {'https://beatapi.io', 'https://beatapi.io/docs'}, links
+
             doc.set_metadata(dict(
                 title=meta[0],
-                author='Eric Kang, BeatAPI',
+                author='Eric Kang · BeatAPI',
                 subject=subject,
                 keywords=meta[2],
                 creator='BeatAPI Research',

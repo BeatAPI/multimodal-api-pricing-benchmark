@@ -1,7 +1,7 @@
 {
-  "checked": "2026-12-25",
-  "checkedAt": "2026-12-25",
-  "snapshot_sha256": "14d7022cfd039952a410708bc1b507986c25efac15868e862c8dc819624448f8",
+  "checked": "2026-12-26",
+  "checkedAt": "2026-12-26",
+  "snapshot_sha256": "15ddf6aa793e1c01d9f621ed2351eb5186ca434fac28326b87b011b5cabf87dd",
   "checked_dec20_sha256": "abb17c7b102bdd16d28fa34348d4f2a7d8359bc1d752e967bb04554581a039bb",
   "checked_dec07_sha256": "ee3f1dced97d8885b70d1d28c5ea8fd567d34d660c3ad4f2c1ce4ab0e03e5e5b",
   "specs": [
@@ -466,6 +466,47 @@
       "id": "seedance-2.6-flash-480p-v2v",
       "spec": "8 sec \u00b7 480p_v2v \u00b7 with video input \u00b7 8 sec reference",
       "usd": 0.386694
+    },
+    {
+      "model": "Gemini Omni 1.2 Flash",
+      "id": "gemini-omni-1.2-flash-1080p",
+      "spec": "8 sec \u00b7 1080p",
+      "usd": 0.2496
+    },
+    {
+      "model": "Gemini Omni 1.2 Flash",
+      "id": "gemini-omni-1.2-flash-4k",
+      "spec": "8 sec \u00b7 4k",
+      "usd": 0.5016
+    },
+    {
+      "model": "Gemini Omni 1.2 Flash",
+      "id": "gemini-omni-1.2-flash-720p",
+      "spec": "8 sec \u00b7 720p",
+      "usd": 0.168
+    },
+    {
+      "model": "HappyWan",
+      "id": "happywan-1080p",
+      "spec": "8 sec \u00b7 1080p",
+      "usd": 1.1296
+    },
+    {
+      "model": "HappyWan",
+      "id": "happywan-480p",
+      "spec": "8 sec \u00b7 480p",
+      "usd": 0.2824
+    },
+    {
+      "model": "HappyWan",
+      "id": "happywan-720p",
+      "spec": "8 sec \u00b7 720p",
+      "usd": 0.5648
     }
-  ]
+  ],
+  "retrieved_utc": "2026-12-26T15:52:23.249950+00:00",
+  "retrieved_bjt": "2026-12-26T23:52:23.249950+08:00",
+  "http_date": "Sat, 26 Dec 2026 15:52:21 GMT",
+  "checked_dec25_sha256": "14d7022cfd039952a410708bc1b507986c25efac15868e862c8dc819624448f8",
+  "checked_dec25_late_sha256": "42472ca99b8946a4771cc78bdcff7bb0f956fd2bd1a993d6d58145e65ba10fd0"
 }
