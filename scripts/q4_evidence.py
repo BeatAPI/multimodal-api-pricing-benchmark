@@ -149,7 +149,7 @@ def batches(prices, fmt, archive_root=None):
     languages = len(b) - 2
     initial = ref + languages * take
     final = initial + take
-    values = dict(a_pack=fmt(pack, 6), a_frames=fmt(still, 6), a_video=fmt(clips, 2),
+    values = dict(a_pack=fmt(pack, 6), a_frames=fmt(still, 6), a_video=fmt(clips, 6),
                   a_reuse=fmt(total - pack, 6), a_total=fmt(total, 6), a_mean=fmt(total / n),
                   a_kept=str(kept), a_n=str(n), a_unit=fmt(total / kept),
                   a_reject=fmt(100 * D(n - kept) / n, 0), a_premium=fmt(100 * D(n - kept) / kept, 0),
